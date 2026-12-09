@@ -6,6 +6,7 @@ Each challenge has its own folder with its data, notebooks, and a README.
 |---|---|---|
 | [`challenge1/`](challenge1/) | Predict the monthly rent of an apartment | Regression |
 | [`challenge2/`](challenge2/) | Predict whether an online shopping visit ends in a purchase | Classification |
+| [`challenge3/`](challenge3/) | Predict the rating a user would give an item | Recommender systems |
 
 ## Setup
 
