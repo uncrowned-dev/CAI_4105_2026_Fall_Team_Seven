@@ -41,14 +41,23 @@ evaluate("My model", MyModel(k=20), dev_folds)   # CV RMSE, train RMSE, gap
 
 `BiasBaseline` (overall mean + user bias + item bias) is a good starting point for KNN and matrix factorization: predict what's left after the biases, and fall back to the baseline when there are no neighbors.
 
-## Results so far (5-fold CV RMSE)
+## Model comparison
 
-| Model | CV RMSE |
-|---|---|
-| Overall mean | 0.996 |
-| User mean | 0.964 |
-| Item mean | 0.956 |
-| User + item bias (tuned, `reg = 5`) | **0.908** |
+I compared the models on the team's five folds. In each fold, the model trained on 4,800 ratings and predicted the other 1,200. The table shows the average training and validation RMSE across all five folds. Lower is better for both.
+
+| Model | Settings | Training RMSE | CV RMSE |
+|---|---|---:|---:|
+| Overall mean | One average for all ratings | 0.9958 | 0.9957 |
+| User mean | One average per user | 0.9222 | 0.9636 |
+| Item mean | One average per item | 0.9154 | 0.9561 |
+| [User + item bias](challenge3_baseline.ipynb) | `reg_user=5`, `reg_item=5` | 0.8451 | 0.9084 |
+| [User-based KNN](challenge3_user_knn.ipynb) | MSD, `k=10`, `shrink=100`, `damp=1` | 0.8130 | 0.9071 |
+| [Item-based KNN](challenge3_item_knn.ipynb) | Cosine, `k=10`, `shrink=50`, `damp=1` | 0.7274 | **0.9058** |
+| [Matrix factorization](challenge3_matrix_factorization.ipynb) | 1 factor, `reg=8`, seed 42 | 0.8245 | 0.9059 |
+
+Accounting for both the user and the item brought CV RMSE down from 0.9957 for the overall mean to 0.9084 for the bias model.
+
+Item-based KNN had the lowest CV RMSE. It fit the training ratings more closely than matrix factorization (0.7274 vs. 0.8245), but on validation the two were only about 0.0001 apart. I left the 1,500 hold-out ratings for the team's final check.
 
 ## How to run it
 
